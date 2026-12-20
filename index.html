@@ -3,174 +3,758 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Next Car Poll</title>
+  <title>e Vitara vs Grand Vitara CNG — Family Decision Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="page">
-    <header class="masthead">
-      <div class="masthead-left">
-        <p class="eyebrow">Family ballot · 2026</p>
-        <h1>Which car should we bring home?</h1>
-        <p class="intro">
-          Three finalists on the shortlist. Add your name, compare the prices, and pick the one you'd buy.
-        </p>
+  <!-- Sticky Presentation Navigation -->
+  <nav class="top-nav" aria-label="Dashboard sections">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dot ev-dot"></span>
+        <span class="brand-dot cng-dot"></span>
+        <span>Family Car Decision</span>
+      </a>
+      <div class="nav-links">
+        <a href="#vehicles">Vehicles</a>
+        <a href="#loan">Loan &amp; EMI</a>
+        <a href="#calculator">Running Cost</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#projection">6-Year Plan</a>
+        <a href="#risks">Risks</a>
+        <a href="#vote" class="nav-vote-link">Vote Now</a>
       </div>
-      <div class="masthead-meta">
-        <span class="meta-label">Total votes</span>
-        <span class="meta-value" id="totalVotesCount">0</span>
-      </div>
-    </header>
+    </div>
+  </nav>
 
-    <section class="step-block voter-bar" aria-labelledby="voter-name-label">
-      <div class="step-heading">
-        <span class="step-num">01</span>
-        <label id="voter-name-label" for="voterName">Who is voting?</label>
-      </div>
-      <div class="voter-field-wrap">
-        <input
-          type="text"
-          id="voterName"
-          placeholder="Write your name (e.g. Papa, Mom, Yash)"
-          maxlength="40"
-          autocomplete="name"
-        />
-        <p class="helper-text" id="nameError" role="alert"></p>
-      </div>
-    </section>
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="container">
+      <p class="eyebrow">Lucknow, UP · 6-Year Ownership Analysis</p>
+      <h1 class="hero-title">
+        Is saving <span class="text-cng">₹1 lakh</span> upfront worth six years of higher fuel, service &amp; queue costs?
+      </h1>
+      <p class="hero-sub">
+        An honest, data-backed comparison of the <strong>Maruti Suzuki e Vitara</strong> versus the <strong>Grand Vitara Delta CNG</strong> — built with editable Lucknow rates so our family can test every assumption.
+      </p>
 
-    <section class="step-block" aria-label="Car Options">
-      <div class="step-heading step-heading-row">
-        <div>
-          <span class="step-num">02</span>
-          <span class="step-title">Choose your favorite</span>
+      <div class="hero-stats-strip">
+        <div class="hero-stat">
+          <span class="stat-label">Price Difference</span>
+          <span class="stat-value">₹1.00 Lakh</span>
+          <span class="stat-note">Extra loan for e Vitara</span>
         </div>
-        <span class="step-hint">Voting again with the same name updates your pick</span>
-      </div>
-
-      <div class="options-grid">
-        <!-- Option 1: Victoris VXi -->
-        <article class="car-card" data-car-id="victoris-vxi">
-          <div class="card-accent accent-victoris"></div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="fuel-label">01 · Petrol / SUV</span>
-              <span class="leading-flag" hidden>Leading</span>
-            </div>
-            <h2>Victoris VXi</h2>
-            <div class="price-row">
-              <span class="price">₹14.2 <small>Lakhs</small></span>
-              <span class="price-note">With alloy wheels</span>
-            </div>
-            <div class="meter-block">
-              <div class="stat-row">
-                <span class="vote-count" data-count="victoris-vxi">0 votes</span>
-                <span class="vote-pct" data-pct="victoris-vxi">0%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" data-bar="victoris-vxi"></div>
-              </div>
-            </div>
-            <button class="vote-btn" type="button" data-vote="victoris-vxi">
-              Vote Victoris VXi
-            </button>
-          </div>
-        </article>
-
-        <!-- Option 2: Delta CNG Grand Vitara -->
-        <article class="car-card" data-car-id="grand-vitara-cng">
-          <div class="card-accent accent-cng"></div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="fuel-label">02 · CNG</span>
-              <span class="leading-flag" hidden>Leading</span>
-            </div>
-            <h2>Delta CNG Grand Vitara</h2>
-            <div class="price-row">
-              <span class="price">₹14.5 <small>Lakhs</small></span>
-              <span class="price-note">With alloy wheels</span>
-            </div>
-            <div class="meter-block">
-              <div class="stat-row">
-                <span class="vote-count" data-count="grand-vitara-cng">0 votes</span>
-                <span class="vote-pct" data-pct="grand-vitara-cng">0%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" data-bar="grand-vitara-cng"></div>
-              </div>
-            </div>
-            <button class="vote-btn" type="button" data-vote="grand-vitara-cng">
-              Vote Grand Vitara CNG
-            </button>
-          </div>
-        </article>
-
-        <!-- Option 3: e Vitara -->
-        <article class="car-card" data-car-id="e-vitara">
-          <div class="card-accent accent-ev"></div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="fuel-label">03 · Electric</span>
-              <span class="leading-flag" hidden>Leading</span>
-            </div>
-            <h2>e Vitara</h2>
-            <div class="price-row">
-              <span class="price">₹15.5 <small>Lakhs</small></span>
-              <span class="price-note">Electric SUV</span>
-            </div>
-            <div class="meter-block">
-              <div class="stat-row">
-                <span class="vote-count" data-count="e-vitara">0 votes</span>
-                <span class="vote-pct" data-pct="e-vitara">0%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" data-bar="e-vitara"></div>
-              </div>
-            </div>
-            <button class="vote-btn" type="button" data-vote="e-vitara">
-              Vote e Vitara
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <section class="ledger-panel">
-      <div class="ledger-header">
-        <div>
-          <h2>Who voted for what</h2>
-          <p class="total-label" id="totalVotesLabel">0 total votes so far</p>
+        <div class="hero-stat">
+          <span class="stat-label">EMI Difference</span>
+          <span class="stat-value" id="heroEmiDiff">+₹1,853/mo</span>
+          <span class="stat-note">6 yrs @ 10% p.a.</span>
         </div>
-        <div class="leader-pill" id="leaderPill" hidden>
-          Current leader: <strong id="leaderName"></strong>
+        <div class="hero-stat">
+          <span class="stat-label">Current Scenario (<span id="heroKmLabel">20</span> km/day)</span>
+          <span class="stat-value" id="heroWinner">—</span>
+          <span class="stat-note" id="heroWinnerNote">Based on 6-year total cost</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Family Votes</span>
+          <span class="stat-value" id="heroVoteCount">0</span>
+          <span class="stat-note"><a href="#vote" class="inline-jump">Jump to ballot ↓</a></span>
         </div>
       </div>
 
-      <div class="votes-list-wrap">
-        <ul class="votes-list" id="votesList">
-          <li class="empty-state">No votes yet. Be the first in the family to pick one.</li>
-        </ul>
+      <!-- Quick Scenario Switcher in Hero -->
+      <div class="scenario-switcher" role="group" aria-label="Select daily driving scenario">
+        <span class="switcher-label">Daily driving:</span>
+        <button class="pill-btn" type="button" data-preset-km="5">Low · 5 km/day</button>
+        <button class="pill-btn active" type="button" data-preset-km="20">Moderate · 20 km/day</button>
+        <button class="pill-btn" type="button" data-preset-km="40">High · 40 km/day</button>
       </div>
+    </div>
+  </header>
 
-      <div class="actions-bar">
-        <button class="btn-link" id="refreshVotesBtn" type="button">Refresh</button>
-        <button class="btn-link" id="copyResultsBtn" type="button">Copy summary</button>
-        <button class="btn-link btn-link-danger" id="resetVotesBtn" type="button">Reset votes</button>
+  <main>
+    <!-- Section 1: Vehicles Under Consideration -->
+    <section class="section" id="vehicles">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">01 · Vehicles</span>
+          <h2>Primary Contenders</h2>
+          <p>Both primary options assume the same ₹5,00,000 down payment.</p>
+        </div>
+
+        <div class="vehicles-grid">
+          <!-- Option A: Grand Vitara CNG -->
+          <article class="vehicle-card cng-card">
+            <div class="vehicle-card-header">
+              <span class="option-badge badge-cng">Option A · CNG</span>
+              <span class="spec-pill">ARAI: 26.6 km/kg</span>
+            </div>
+            <div class="car-visual">
+              <svg viewBox="0 0 360 120" class="car-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cngBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3f4654" />
+                    <stop offset="100%" stop-color="#22262e" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="180" cy="102" rx="140" ry="7" fill="rgba(0,0,0,0.45)" />
+                <path d="M52 78 L66 50 Q78 36 105 34 L214 34 Q242 36 266 56 L305 64 Q316 67 316 78 L314 88 L46 88 Q44 82 52 78 Z" fill="url(#cngBody)" stroke="#f97316" stroke-width="1.8" />
+                <path d="M98 42 L176 42 L176 58 L80 58 Z" fill="#11151d" />
+                <path d="M184 42 L214 42 Q232 43 246 58 L184 58 Z" fill="#11151d" />
+                <rect x="292" y="66" width="18" height="6" rx="2" fill="#fed7aa" />
+                <rect x="52" y="66" width="14" height="5" rx="2" fill="#f97316" />
+                <circle cx="102" cy="88" r="19" fill="#0f1115" stroke="#94a3b8" stroke-width="2" />
+                <circle cx="102" cy="88" r="10" fill="#475569" />
+                <circle cx="102" cy="88" r="4" fill="#e2e8f0" />
+                <circle cx="262" cy="88" r="19" fill="#0f1115" stroke="#94a3b8" stroke-width="2" />
+                <circle cx="262" cy="88" r="10" fill="#475569" />
+                <circle cx="262" cy="88" r="4" fill="#e2e8f0" />
+                <text x="180" y="76" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="700" letter-spacing="1.5">S-CNG</text>
+              </svg>
+            </div>
+            <h3>Maruti Suzuki Grand Vitara Delta CNG</h3>
+            <p class="vehicle-subtitle">On-road price with alloy wheels</p>
+            <div class="price-figure">₹14,50,000</div>
+            <div class="vehicle-metrics">
+              <div><span>Down Payment</span><strong>₹5,00,000</strong></div>
+              <div><span>Loan Amount</span><strong>₹9,50,000</strong></div>
+              <div><span>Warranty</span><strong>2 yr / 40,000 km*</strong></div>
+            </div>
+            <p class="micro-note">*Extendable up to 6 yr / 1,60,000 km via Maruti extended warranty.</p>
+          </article>
+
+          <!-- Option B: e Vitara -->
+          <article class="vehicle-card ev-card">
+            <div class="vehicle-card-header">
+              <span class="option-badge badge-ev">Option B · Electric</span>
+              <span class="spec-pill pill-ev">8-Yr Battery Warranty</span>
+            </div>
+            <div class="car-visual">
+              <svg viewBox="0 0 360 120" class="car-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="evBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1f3b4d" />
+                    <stop offset="100%" stop-color="#10202b" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="180" cy="102" rx="142" ry="7" fill="rgba(0,0,0,0.45)" />
+                <path d="M50 78 L70 46 Q88 33 120 32 L212 32 Q242 35 268 55 L308 63 Q318 67 318 78 L314 88 L46 88 Q44 82 50 78 Z" fill="url(#evBody)" stroke="#38bdf8" stroke-width="1.8" />
+                <path d="M104 40 L176 40 L176 57 L82 57 Z" fill="#0b1620" />
+                <path d="M184 40 L212 40 Q232 42 248 57 L184 57 Z" fill="#0b1620" />
+                <rect x="292" y="65" width="20" height="5" rx="2" fill="#7dd3fc" />
+                <rect x="52" y="65" width="16" height="4" rx="2" fill="#34d399" />
+                <circle cx="102" cy="88" r="19" fill="#0f1115" stroke="#38bdf8" stroke-width="2" />
+                <circle cx="102" cy="88" r="10" fill="#1e3a4c" />
+                <circle cx="102" cy="88" r="4" fill="#bae6fd" />
+                <circle cx="262" cy="88" r="19" fill="#0f1115" stroke="#38bdf8" stroke-width="2" />
+                <circle cx="262" cy="88" r="10" fill="#1e3a4c" />
+                <circle cx="262" cy="88" r="4" fill="#bae6fd" />
+                <text x="180" y="76" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700" letter-spacing="1.5">ELECTRIC</text>
+              </svg>
+            </div>
+            <h3>Maruti Suzuki e Vitara</h3>
+            <p class="vehicle-subtitle">On-road price (electric SUV)</p>
+            <div class="price-figure">₹15,50,000</div>
+            <div class="vehicle-metrics">
+              <div><span>Down Payment</span><strong>₹5,00,000</strong></div>
+              <div><span>Loan Amount</span><strong>₹10,50,000</strong></div>
+              <div><span>Battery</span><strong>8 yr / 1,60,000 km</strong></div>
+            </div>
+            <p class="micro-note">Available in 49 kWh &amp; 61 kWh LFP packs; 3 yr standard vehicle warranty.</p>
+          </article>
+        </div>
+
+        <!-- Secondary Alternative -->
+        <div class="secondary-strip">
+          <div class="secondary-left">
+            <span class="secondary-tag">Secondary Alternative</span>
+            <strong>Maruti Suzuki Victoris VXI</strong>
+            <span class="secondary-note">On-road price with alloy wheels — petrol option, lowest upfront price, kept in the vote below for completeness.</span>
+          </div>
+          <div class="secondary-price">₹14,20,000</div>
+        </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <p id="storageStatus">Votes are currently saved locally in this browser (<code>localStorage</code>).</p>
-    </footer>
+    <!-- Section 2: Loan & EMI Comparison -->
+    <section class="section section-light" id="loan">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">02 · Loan &amp; EMI</span>
+          <h2>The Extra Burden Is ₹1 Lakh — Not ₹15.5 Lakh</h2>
+          <p>6-year (72-month) loan at 10% p.a. reducing balance, with ₹5,00,000 down payment on both vehicles.</p>
+        </div>
+
+        <div class="loan-callout">
+          <div class="callout-metric">
+            <span class="callout-label">Extra Loan Principal</span>
+            <strong>₹1,00,000</strong>
+          </div>
+          <div class="callout-divider"></div>
+          <div class="callout-metric">
+            <span class="callout-label">Extra Monthly EMI</span>
+            <strong id="emiDiffVal">₹1,853/mo</strong>
+          </div>
+          <div class="callout-divider"></div>
+          <div class="callout-metric">
+            <span class="callout-label">Extra Interest (6 yrs)</span>
+            <strong id="interestDiffVal">₹33,386</strong>
+          </div>
+          <div class="callout-divider"></div>
+          <div class="callout-metric">
+            <span class="callout-label">Total Extra Loan Outflow</span>
+            <strong id="totalLoanDiffVal">₹1,33,386</strong>
+          </div>
+        </div>
+
+        <div class="emi-grid">
+          <!-- CNG Loan Card -->
+          <div class="emi-card">
+            <div class="emi-card-top">
+              <span class="dot cng-dot"></span>
+              <h3>Grand Vitara Delta CNG</h3>
+            </div>
+            <div class="big-emi" id="cngEmiCounter">₹17,600<small>/mo</small></div>
+            <div class="stacked-bar-wrap">
+              <div class="stacked-bar">
+                <div class="seg seg-principal-cng" id="cngPrincipalBar" style="width:75%"></div>
+                <div class="seg seg-interest-cng" id="cngInterestBar" style="width:25%"></div>
+              </div>
+              <div class="bar-legend">
+                <span><i class="legend-swatch principal-cng"></i>Principal: <strong id="cngPrincipalPct">75%</strong></span>
+                <span><i class="legend-swatch interest-cng"></i>Interest: <strong id="cngInterestPct">25%</strong></span>
+              </div>
+            </div>
+            <dl class="loan-dl">
+              <div><dt>Loan Amount</dt><dd>₹9,50,000</dd></div>
+              <div><dt>Total Interest (72 mo)</dt><dd id="cngInterestTotal">₹3,17,167</dd></div>
+              <div><dt>Total Loan Repayment</dt><dd id="cngLoanTotal">₹12,67,167</dd></div>
+              <div class="dl-total"><dt>Total incl. Down Payment</dt><dd id="cngTotalWithDp">₹17,67,167</dd></div>
+            </dl>
+          </div>
+
+          <!-- EV Loan Card -->
+          <div class="emi-card">
+            <div class="emi-card-top">
+              <span class="dot ev-dot"></span>
+              <h3>e Vitara</h3>
+            </div>
+            <div class="big-emi" id="evEmiCounter">₹19,452<small>/mo</small></div>
+            <div class="stacked-bar-wrap">
+              <div class="stacked-bar">
+                <div class="seg seg-principal-ev" id="evPrincipalBar" style="width:75%"></div>
+                <div class="seg seg-interest-ev" id="evInterestBar" style="width:25%"></div>
+              </div>
+              <div class="bar-legend">
+                <span><i class="legend-swatch principal-ev"></i>Principal: <strong id="evPrincipalPct">75%</strong></span>
+                <span><i class="legend-swatch interest-ev"></i>Interest: <strong id="evInterestPct">25%</strong></span>
+              </div>
+            </div>
+            <dl class="loan-dl">
+              <div><dt>Loan Amount</dt><dd>₹10,50,000</dd></div>
+              <div><dt>Total Interest (72 mo)</dt><dd id="evInterestTotal">₹3,50,553</dd></div>
+              <div><dt>Total Loan Repayment</dt><dd id="evLoanTotal">₹14,00,553</dd></div>
+              <div class="dl-total"><dt>Total incl. Down Payment</dt><dd id="evTotalWithDp">₹19,00,553</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Running Cost Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">03 · Running Cost Calculator</span>
+          <h2>Test Our Lucknow Assumptions</h2>
+          <p>Pre-filled with verified Lucknow, UP rates. Move any slider to recalculate the entire dashboard instantly.</p>
+        </div>
+
+        <!-- Cost per km Headline Strip -->
+        <div class="per-km-banner">
+          <div class="per-km-card cng-border">
+            <span class="pk-label">Grand Vitara CNG</span>
+            <div class="pk-value text-cng" id="cngPerKmBig">₹4.96<small>/km</small></div>
+            <span class="pk-sub" id="cngPerKmDetail">incl. 5% petrol blend</span>
+          </div>
+          <div class="pk-vs">
+            <span class="pk-diff-badge" id="perKmSavingsBadge">e Vitara saves ₹3.83/km</span>
+            <div class="pk-ratio-bar">
+              <div class="pk-ratio-cng" id="pkBarCng" style="width:100%"></div>
+              <div class="pk-ratio-ev" id="pkBarEv" style="width:23%"></div>
+            </div>
+          </div>
+          <div class="per-km-card ev-border">
+            <span class="pk-label">e Vitara (Home Charge)</span>
+            <div class="pk-value text-ev" id="evPerKmBig">₹1.13<small>/km</small></div>
+            <span class="pk-sub" id="evPerKmDetail">incl. 10% charging loss</span>
+          </div>
+        </div>
+
+        <!-- Interactive Sliders -->
+        <div class="controls-grid">
+          <div class="control-panel">
+            <h3>Usage &amp; Shared Inputs</h3>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="dailyKmSlider">Daily Driving Distance</label>
+                <strong id="dailyKmVal">20 km/day</strong>
+              </div>
+              <input type="range" id="dailyKmSlider" min="5" max="80" step="1" value="20" />
+              <div class="slider-scale"><span>5 km</span><span>40 km</span><span>80 km</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="cngPriceSlider">Lucknow CNG Price <em class="tag-verified">Live ~₹107</em></label>
+                <strong id="cngPriceVal">₹107 /kg</strong>
+              </div>
+              <input type="range" id="cngPriceSlider" min="80" max="135" step="1" value="107" />
+              <div class="slider-scale"><span>₹80</span><span>₹107</span><span>₹135</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="elecRateSlider">Lucknow Electricity Tariff <em class="tag-verified">LMV-1 ~₹7.0</em></label>
+                <strong id="elecRateVal">₹7.0 /kWh</strong>
+              </div>
+              <input type="range" id="elecRateSlider" min="5.0" max="12.0" step="0.5" value="7.0" />
+              <div class="slider-scale"><span>₹5.0</span><span>₹7.0</span><span>₹12.0</span></div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <h3>Grand Vitara CNG <span class="panel-note">Real-world estimates</span></h3>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="cngMileageSlider">Real-World CNG Mileage <em class="tag-spec">ARAI: 26.6</em></label>
+                <strong id="cngMileageVal">22 km/kg</strong>
+              </div>
+              <input type="range" id="cngMileageSlider" min="16" max="27" step="0.5" value="22" />
+              <div class="slider-scale"><span>16 km/kg</span><span>22 km/kg</span><span>27 km/kg</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="petrolShareSlider">Petrol Driving Share <em class="tag-spec">₹102.2/L</em></label>
+                <strong id="petrolShareVal">5%</strong>
+              </div>
+              <input type="range" id="petrolShareSlider" min="0" max="20" step="1" value="5" />
+              <div class="slider-scale"><span>0% (Pure CNG)</span><span>10%</span><span>20%</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="cngMaintSlider">Annual Service &amp; Maintenance</label>
+                <strong id="cngMaintVal">₹7,500 /yr</strong>
+              </div>
+              <input type="range" id="cngMaintSlider" min="4000" max="15000" step="500" value="7500" />
+              <div class="slider-scale"><span>₹4k</span><span>₹7.5k</span><span>₹15k</span></div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <h3>e Vitara <span class="panel-note">Real-world estimates</span></h3>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="evEffSlider">Real-World Efficiency</label>
+                <strong id="evEffVal">6.8 km/kWh</strong>
+              </div>
+              <input type="range" id="evEffSlider" min="4.5" max="9.0" step="0.1" value="6.8" />
+              <div class="slider-scale"><span>4.5 km/kWh</span><span>6.8 km/kWh</span><span>9.0 km/kWh</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="evLossSlider">Home AC Charging Loss</label>
+                <strong id="evLossVal">10%</strong>
+              </div>
+              <input type="range" id="evLossSlider" min="0" max="20" step="1" value="10" />
+              <div class="slider-scale"><span>0%</span><span>10%</span><span>20%</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="evMaintSlider">Annual Service &amp; Maintenance</label>
+                <strong id="evMaintVal">₹3,000 /yr</strong>
+              </div>
+              <input type="range" id="evMaintSlider" min="1500" max="8000" step="500" value="3000" />
+              <div class="slider-scale"><span>₹1.5k</span><span>₹3k</span><span>₹8k</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reset-assumptions-row">
+          <button type="button" class="ghost-btn" id="resetAssumptionsBtn">Reset to Lucknow Defaults</button>
+          <p class="assumption-footnote">
+            Verified Lucknow benchmarks: CNG ₹107/kg, Petrol ₹102.23/L (CarDekho, 2026); UPPCL/MVVNL LMV-1 urban domestic 301+ slab ₹6.50/unit + 5% duty + true-up ≈ ₹7.00/kWh.
+          </p>
+        </div>
+
+        <!-- Running Cost Horizon Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time Horizon (Fuel / Electricity only)</th>
+                <th>Distance</th>
+                <th class="col-cng">Grand Vitara CNG</th>
+                <th class="col-ev">e Vitara</th>
+                <th>Savings with EV</th>
+              </tr>
+            </thead>
+            <tbody id="runningHorizonBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Daily Usage Scenarios -->
+    <section class="section section-light" id="scenarios">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">04 · Daily Usage Scenarios</span>
+          <h2>Effective Monthly Cost = EMI + Fuel + Maintenance</h2>
+          <p>Click any scenario card to update the rest of the presentation. Notice how the winner changes based on how much we actually drive.</p>
+        </div>
+
+        <div class="scenarios-grid" id="scenariosGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Hidden Costs Infographic -->
+    <section class="section" id="hidden-costs">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">05 · Ownership Reality</span>
+          <h2>Beyond Fuel: Maintenance &amp; Drivetrain Complexity</h2>
+          <p>A factual look at what stays on your service bill — and what disappears — over six years.</p>
+        </div>
+
+        <div class="compare-columns">
+          <div class="compare-box box-cng">
+            <div class="compare-box-head">
+              <span class="option-badge badge-cng">Grand Vitara CNG</span>
+              <span class="service-est" id="cngMaintBadge">~₹7,500 / yr</span>
+            </div>
+            <ul class="icon-list">
+              <li><span class="ic">🛢️</span><div><strong>Engine oil &amp; filter changes</strong><span>Required every 10,000 km along with air filter &amp; fluids.</span></div></li>
+              <li><span class="ic">🔧</span><div><strong>CNG kit inspection &amp; filters</strong><span>High/low-pressure CNG filter checks and leak testing at service intervals.</span></div></li>
+              <li><span class="ic">⚡</span><div><strong>Spark plugs &amp; coolant</strong><span>Higher thermal load on CNG means regular spark plug replacement.</span></div></li>
+              <li><span class="ic">⛽</span><div><strong>Petrol dependency</strong><span>Starts on petrol; occasional petrol running needed to keep injectors healthy.</span></div></li>
+              <li><span class="ic">📉</span><div><strong>Refuelling &amp; price swings</strong><span>Station queues, reduced boot space from cylinder, volatile CNG rates.</span></div></li>
+            </ul>
+          </div>
+
+          <div class="compare-box box-ev">
+            <div class="compare-box-head">
+              <span class="option-badge badge-ev">e Vitara</span>
+              <span class="service-est" id="evMaintBadge">~₹3,000 / yr</span>
+            </div>
+            <ul class="icon-list">
+              <li><span class="ic">✅</span><div><strong>No engine oil changes</strong><span>Far fewer moving parts; no oil, spark plugs, clutch, or exhaust system.</span></div></li>
+              <li><span class="ic">🛞</span><div><strong>Simple routine upkeep</strong><span>Mostly cabin AC filter, brake fluid, wipers, alignment &amp; tire rotation.</span></div></li>
+              <li><span class="ic">🏠</span><div><strong>Overnight home charging</strong><span>Plug in at home after returning; wake up to a full range every morning.</span></div></li>
+              <li><span class="ic">🛡️</span><div><strong>8-year battery warranty</strong><span>Covered for 8 years / 1,60,000 km by Maruti Suzuki.</span></div></li>
+              <li><span class="ic">⚖️</span><div><strong>Honest EV trade-offs</strong><span>Higher upfront loan, tariff slab jumps if unscheduled, highway charging planning.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Time & Convenience Journey -->
+    <section class="section section-light" id="convenience">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">06 · Time &amp; Convenience</span>
+          <h2>How Refuelling Fits Into Daily Life</h2>
+          <p>Even if the monthly rupee difference is small, the weekly experience is completely different.</p>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-card">
+            <h3 class="text-cng">CNG Routine</h3>
+            <div class="journey-steps">
+              <div class="j-step"><span class="j-num">1</span><p><strong>Detour to CNG station</strong><small>Extra km + traffic</small></p></div>
+              <div class="j-arrow">→</div>
+              <div class="j-step"><span class="j-num">2</span><p><strong>Wait in queue</strong><small>10–30 min peak hours</small></p></div>
+              <div class="j-arrow">→</div>
+              <div class="j-step"><span class="j-num">3</span><p><strong>Exit car &amp; refill</strong><small>No passenger inside rule</small></p></div>
+              <div class="j-arrow">→</div>
+              <div class="j-step"><span class="j-num">4</span><p><strong>Repeat weekly</strong><small>Plus occasional petrol stops</small></p></div>
+            </div>
+            <p class="journey-summary">Estimated time spent refuelling: <strong id="cngQueueHours">~15–20 hours / year</strong></p>
+          </div>
+
+          <div class="journey-card">
+            <h3 class="text-ev">EV Routine</h3>
+            <div class="journey-steps">
+              <div class="j-step j-ev"><span class="j-num">1</span><p><strong>Park at home</strong><small>30 seconds to plug in</small></p></div>
+              <div class="j-arrow">→</div>
+              <div class="j-step j-ev"><span class="j-num">2</span><p><strong>Charges overnight</strong><small>While you sleep</small></p></div>
+              <div class="j-arrow">→</div>
+              <div class="j-step j-ev"><span class="j-num">3</span><p><strong>Start ready daily</strong><small>No station detour</small></p></div>
+              <div class="j-arrow">→</div>
+              <div class="j-step j-ev"><span class="j-num">4</span><p><strong>DC fast charge trips</strong><small>Only on long highway drives</small></p></div>
+            </div>
+            <p class="journey-summary">Estimated daily charging effort: <strong>&lt; 1 minute / day</strong> at home</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: 6-Year Cumulative Projection (Most Important) -->
+    <section class="section" id="projection">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">07 · Six-Year Financial Projection</span>
+          <h2>Total Cost of Ownership Over 72 Months</h2>
+          <p>Includes down payment, full EMI repayment (principal + interest), fuel/electricity, and estimated maintenance.</p>
+        </div>
+
+        <div class="verdict-kpi-row">
+          <div class="kpi-box">
+            <span class="kpi-label">6-Year Total · Grand Vitara CNG</span>
+            <strong class="text-cng" id="sixYrCngTotal">₹20.26 L</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">6-Year Total · e Vitara</span>
+            <strong class="text-ev" id="sixYrEvTotal">₹19.67 L</strong>
+          </div>
+          <div class="kpi-box kpi-highlight">
+            <span class="kpi-label">Net 6-Year Difference</span>
+            <strong id="sixYrNetDiff">e Vitara saves ₹59,000</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Break-Even Point</span>
+            <strong id="breakEvenLabel">Month 50 (~4.2 yrs)</strong>
+          </div>
+        </div>
+
+        <!-- SVG Cumulative Chart -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Cumulative Cash Outflow (Month 0 → Month 72)</h3>
+            <div class="chart-legend">
+              <span><i class="legend-line line-cng"></i>Grand Vitara CNG</span>
+              <span><i class="legend-line line-ev"></i>e Vitara</span>
+              <span><i class="legend-dot-be"></i>Break-even</span>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="cumulativeChartWrap">
+            <svg id="cumulativeChart" viewBox="0 0 880 340" role="img" aria-label="6-year cumulative cost comparison chart"></svg>
+          </div>
+        </div>
+
+        <!-- Year-wise Breakdown Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="col-cng">CNG Cumulative</th>
+                <th class="col-ev">e Vitara Cumulative</th>
+                <th>Difference (CNG − EV)</th>
+                <th>Ahead</th>
+              </tr>
+            </thead>
+            <tbody id="yearwiseBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Sensitivity Matrix -->
+        <div class="sensitivity-card">
+          <div class="section-subhead">
+            <h3>Sensitivity Analysis: Who Wins at Different Usage &amp; Electricity Tariffs?</h3>
+            <p>Shows net 6-year savings using current CNG price (<strong id="sensCngRef">₹107/kg</strong>) &amp; efficiency settings.</p>
+          </div>
+          <div class="table-wrap compact">
+            <table class="data-table sensitivity-table" id="sensitivityTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Family Concerns & Risk Assessment -->
+    <section class="section section-light" id="risks">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">08 · Honest Risk Assessment</span>
+          <h2>Family Concerns &amp; Practical Mitigations</h2>
+          <p>No car is perfect. Here are the real questions worth weighing before voting.</p>
+        </div>
+
+        <div class="risk-grid">
+          <article class="risk-card">
+            <h3>Battery Degradation &amp; Replacement</h3>
+            <p class="risk-fact">LFP batteries typically retain 70–80%+ health past 8 years. Full pack replacement is expensive outside warranty.</p>
+            <p class="risk-mitigation"><strong>Mitigation:</strong> Covered by Maruti's 8-year / 1,60,000 km warranty. Prefer slow home AC charging (20–80% daily).</p>
+          </article>
+          <article class="risk-card">
+            <h3>Long-Distance Highway Trips</h3>
+            <p class="risk-fact">EVs need planned DC fast-charging stops on trips beyond ~300–350 km, while CNG cars can fall back to petrol anytime.</p>
+            <p class="risk-mitigation"><strong>Mitigation:</strong> Most family driving is local; map highway chargers on routes like Lucknow–Kanpur / Agra / Delhi before trips.</p>
+          </article>
+          <article class="risk-card">
+            <h3>Resale Value Uncertainty</h3>
+            <p class="risk-fact">Grand Vitara CNG has predictable resale today; used EV resale depends heavily on battery warranty remaining.</p>
+            <p class="risk-mitigation"><strong>Mitigation:</strong> Holding for 6+ years leaves ~2 years of factory battery warranty intact when selling.</p>
+          </article>
+          <article class="risk-card">
+            <h3>Home Charging Feasibility</h3>
+            <p class="risk-fact">Without a dedicated parking socket/wallbox, EV ownership loses its biggest cost and convenience advantage.</p>
+            <p class="risk-mitigation"><strong>Mitigation:</strong> Confirm dedicated 15A/7.2 kW parking point and sanctioned UPPCL load before booking.</p>
+          </article>
+          <article class="risk-card">
+            <h3>CNG Availability &amp; Maintenance</h3>
+            <p class="risk-fact">Long queues at busy pumps, smaller boot space, and extra engine/CNG service items add recurring friction.</p>
+            <p class="risk-mitigation"><strong>Mitigation:</strong> Petrol tank provides backup range whenever queues are too long.</p>
+          </article>
+          <article class="risk-card">
+            <h3>Future Fuel &amp; Tariff Prices</h3>
+            <p class="risk-fact">Both CNG and UPPCL slab rates can rise over the next 6 years; rooftop solar makes EV charging dramatically cheaper.</p>
+            <p class="risk-mitigation"><strong>Mitigation:</strong> Use the sliders above to stress-test CNG at ₹125/kg or electricity at ₹10/kWh.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Final Data-Backed Verdict -->
+    <section class="section verdict-section" id="verdict">
+      <div class="container">
+        <div class="verdict-card" id="verdictCard">
+          <span class="section-tag">09 · Recommendation (<span id="verdictKm">20</span> km/day)</span>
+          <h2 id="verdictHeadline">At 20 km/day, the e Vitara pays for itself.</h2>
+          <p id="verdictBody"></p>
+          <div class="verdict-summary-pills" id="verdictPills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: Cast Your Family Vote (Google Sheets Connected) -->
+    <section class="section section-light" id="vote">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">10 · Family Ballot</span>
+          <h2>Cast Your Vote</h2>
+          <p>Now that we've seen the numbers, write your name and pick the car you want. Votes sync live to Google Sheets.</p>
+        </div>
+
+        <div class="voter-bar">
+          <label for="voterName">Your Name <span class="req">*</span></label>
+          <div class="voter-input-wrap">
+            <input
+              type="text"
+              id="voterName"
+              placeholder="e.g., Papa, Mom, Yash, Didi..."
+              maxlength="40"
+              autocomplete="name"
+            />
+            <p class="helper-text" id="nameError" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="options-grid">
+          <article class="car-card" data-car-id="victoris-vxi">
+            <div class="card-accent accent-victoris"></div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="fuel-label">Secondary · Petrol</span>
+                <span class="leading-flag" hidden>Leading</span>
+              </div>
+              <h3>Victoris VXi</h3>
+              <div class="vote-price">₹14.2 Lakhs <small>with alloy wheels</small></div>
+              <div class="meter-block">
+                <div class="stat-row">
+                  <span class="vote-count" data-count="victoris-vxi">0 votes</span>
+                  <span class="vote-pct" data-pct="victoris-vxi">0%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-bar="victoris-vxi"></div></div>
+              </div>
+              <button class="vote-btn" type="button" data-vote="victoris-vxi">Vote Victoris VXi</button>
+            </div>
+          </article>
+
+          <article class="car-card" data-car-id="grand-vitara-cng">
+            <div class="card-accent accent-cng"></div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="fuel-label">Option A · CNG</span>
+                <span class="leading-flag" hidden>Leading</span>
+              </div>
+              <h3>Delta CNG Grand Vitara</h3>
+              <div class="vote-price">₹14.5 Lakhs <small>with alloy wheels</small></div>
+              <div class="meter-block">
+                <div class="stat-row">
+                  <span class="vote-count" data-count="grand-vitara-cng">0 votes</span>
+                  <span class="vote-pct" data-pct="grand-vitara-cng">0%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-bar="grand-vitara-cng"></div></div>
+              </div>
+              <button class="vote-btn" type="button" data-vote="grand-vitara-cng">Vote Grand Vitara CNG</button>
+            </div>
+          </article>
+
+          <article class="car-card" data-car-id="e-vitara">
+            <div class="card-accent accent-ev"></div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="fuel-label">Option B · Electric</span>
+                <span class="leading-flag" hidden>Leading</span>
+              </div>
+              <h3>e Vitara</h3>
+              <div class="vote-price">₹15.5 Lakhs <small>electric SUV</small></div>
+              <div class="meter-block">
+                <div class="stat-row">
+                  <span class="vote-count" data-count="e-vitara">0 votes</span>
+                  <span class="vote-pct" data-pct="e-vitara">0%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-bar="e-vitara"></div></div>
+              </div>
+              <button class="vote-btn" type="button" data-vote="e-vitara">Vote e Vitara</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <div class="ledger-panel">
+          <div class="ledger-header">
+            <div>
+              <h3>Votes so far</h3>
+              <p class="total-label" id="totalVotesLabel">0 total votes so far</p>
+            </div>
+            <div class="leader-pill" id="leaderPill" hidden>
+              Leading: <strong id="leaderName"></strong>
+            </div>
+          </div>
+          <div class="votes-list-wrap">
+            <ul class="votes-list" id="votesList">
+              <li class="empty-state">No votes yet. Be the first in the family to vote!</li>
+            </ul>
+          </div>
+          <div class="actions-bar">
+            <button class="btn-link" id="refreshVotesBtn" type="button">Refresh</button>
+            <button class="btn-link" id="copyResultsBtn" type="button">Copy summary</button>
+            <button class="btn-link btn-link-danger" id="resetVotesBtn" type="button">Reset votes</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p id="storageStatus">Connecting to Google Sheets…</p>
+      <p class="footer-note">Calculations are transparent estimates for family discussion. Always verify final ex-showroom/on-road quotes, financing terms, and UPPCL slab rates.</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
