@@ -3,142 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Next Car Poll — Vote Your Favorite</title>
+  <title>Next Car Poll</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <main class="container">
-    <header class="hero">
-      <span class="badge">Car Decision Poll</span>
-      <h1>Which Car Should We Buy?</h1>
-      <p class="subtitle">
-        Enter your name below, pick your favorite SUV, and cast your vote.
-      </p>
+  <main class="page">
+    <header class="masthead">
+      <div class="masthead-left">
+        <p class="eyebrow">Family ballot · 2026</p>
+        <h1>Which car should we bring home?</h1>
+        <p class="intro">
+          Three finalists on the shortlist. Add your name, compare the prices, and pick the one you'd buy.
+        </p>
+      </div>
+      <div class="masthead-meta">
+        <span class="meta-label">Total votes</span>
+        <span class="meta-value" id="totalVotesCount">0</span>
+      </div>
     </header>
 
-    <section class="voter-card" aria-labelledby="voter-name-label">
-      <div class="voter-input-group">
-        <label id="voter-name-label" for="voterName">Your Name <span class="required">*</span></label>
+    <section class="step-block voter-bar" aria-labelledby="voter-name-label">
+      <div class="step-heading">
+        <span class="step-num">01</span>
+        <label id="voter-name-label" for="voterName">Who is voting?</label>
+      </div>
+      <div class="voter-field-wrap">
         <input
           type="text"
           id="voterName"
-          placeholder="e.g., Yash, Rahul, Mom..."
+          placeholder="Write your name (e.g. Papa, Mom, Yash)"
           maxlength="40"
           autocomplete="name"
         />
+        <p class="helper-text" id="nameError" role="alert"></p>
       </div>
-      <p class="helper-text" id="nameError" role="alert"></p>
     </section>
 
-    <section class="options-grid" aria-label="Car Options">
-      <!-- Option 1: Victoris VXi -->
-      <article class="car-card" data-car-id="victoris-vxi">
-        <div class="car-card-top">
-          <div class="car-icon" aria-hidden="true">🚗</div>
-          <span class="tag tag-petrol">SUV</span>
+    <section class="step-block" aria-label="Car Options">
+      <div class="step-heading step-heading-row">
+        <div>
+          <span class="step-num">02</span>
+          <span class="step-title">Choose your favorite</span>
         </div>
-        <h2>Victoris VXi</h2>
-        <div class="price-block">
-          <span class="price">₹14.2 Lakhs</span>
-          <span class="price-note">With alloy wheels</span>
-        </div>
-        <div class="card-stats">
-          <div class="stat-row">
-            <span class="vote-count" data-count="victoris-vxi">0 votes</span>
-            <span class="vote-pct" data-pct="victoris-vxi">0%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" data-bar="victoris-vxi"></div>
-          </div>
-        </div>
-        <button class="vote-btn" type="button" data-vote="victoris-vxi">
-          Vote for Victoris VXi
-        </button>
-      </article>
+        <span class="step-hint">Voting again with the same name updates your pick</span>
+      </div>
 
-      <!-- Option 2: Delta CNG Grand Vitara -->
-      <article class="car-card" data-car-id="grand-vitara-cng">
-        <div class="car-card-top">
-          <div class="car-icon" aria-hidden="true">🚙</div>
-          <span class="tag tag-cng">CNG</span>
-        </div>
-        <h2>Delta CNG Grand Vitara</h2>
-        <div class="price-block">
-          <span class="price">₹14.5 Lakhs</span>
-          <span class="price-note">With alloy wheels</span>
-        </div>
-        <div class="card-stats">
-          <div class="stat-row">
-            <span class="vote-count" data-count="grand-vitara-cng">0 votes</span>
-            <span class="vote-pct" data-pct="grand-vitara-cng">0%</span>
+      <div class="options-grid">
+        <!-- Option 1: Victoris VXi -->
+        <article class="car-card" data-car-id="victoris-vxi">
+          <div class="card-accent accent-victoris"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fuel-label">01 · Petrol / SUV</span>
+              <span class="leading-flag" hidden>Leading</span>
+            </div>
+            <h2>Victoris VXi</h2>
+            <div class="price-row">
+              <span class="price">₹14.2 <small>Lakhs</small></span>
+              <span class="price-note">With alloy wheels</span>
+            </div>
+            <div class="meter-block">
+              <div class="stat-row">
+                <span class="vote-count" data-count="victoris-vxi">0 votes</span>
+                <span class="vote-pct" data-pct="victoris-vxi">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-bar="victoris-vxi"></div>
+              </div>
+            </div>
+            <button class="vote-btn" type="button" data-vote="victoris-vxi">
+              Vote Victoris VXi
+            </button>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" data-bar="grand-vitara-cng"></div>
-          </div>
-        </div>
-        <button class="vote-btn" type="button" data-vote="grand-vitara-cng">
-          Vote for Grand Vitara CNG
-        </button>
-      </article>
+        </article>
 
-      <!-- Option 3: e Vitara -->
-      <article class="car-card" data-car-id="e-vitara">
-        <div class="car-card-top">
-          <div class="car-icon" aria-hidden="true">⚡</div>
-          <span class="tag tag-ev">Electric</span>
-        </div>
-        <h2>e Vitara</h2>
-        <div class="price-block">
-          <span class="price">₹15.5 Lakhs</span>
-          <span class="price-note">Electric SUV</span>
-        </div>
-        <div class="card-stats">
-          <div class="stat-row">
-            <span class="vote-count" data-count="e-vitara">0 votes</span>
-            <span class="vote-pct" data-pct="e-vitara">0%</span>
+        <!-- Option 2: Delta CNG Grand Vitara -->
+        <article class="car-card" data-car-id="grand-vitara-cng">
+          <div class="card-accent accent-cng"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fuel-label">02 · CNG</span>
+              <span class="leading-flag" hidden>Leading</span>
+            </div>
+            <h2>Delta CNG Grand Vitara</h2>
+            <div class="price-row">
+              <span class="price">₹14.5 <small>Lakhs</small></span>
+              <span class="price-note">With alloy wheels</span>
+            </div>
+            <div class="meter-block">
+              <div class="stat-row">
+                <span class="vote-count" data-count="grand-vitara-cng">0 votes</span>
+                <span class="vote-pct" data-pct="grand-vitara-cng">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-bar="grand-vitara-cng"></div>
+              </div>
+            </div>
+            <button class="vote-btn" type="button" data-vote="grand-vitara-cng">
+              Vote Grand Vitara CNG
+            </button>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" data-bar="e-vitara"></div>
+        </article>
+
+        <!-- Option 3: e Vitara -->
+        <article class="car-card" data-car-id="e-vitara">
+          <div class="card-accent accent-ev"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fuel-label">03 · Electric</span>
+              <span class="leading-flag" hidden>Leading</span>
+            </div>
+            <h2>e Vitara</h2>
+            <div class="price-row">
+              <span class="price">₹15.5 <small>Lakhs</small></span>
+              <span class="price-note">Electric SUV</span>
+            </div>
+            <div class="meter-block">
+              <div class="stat-row">
+                <span class="vote-count" data-count="e-vitara">0 votes</span>
+                <span class="vote-pct" data-pct="e-vitara">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-bar="e-vitara"></div>
+              </div>
+            </div>
+            <button class="vote-btn" type="button" data-vote="e-vitara">
+              Vote e Vitara
+            </button>
           </div>
-        </div>
-        <button class="vote-btn" type="button" data-vote="e-vitara">
-          Vote for e Vitara
-        </button>
-      </article>
+        </article>
+      </div>
     </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <section class="results-panel">
-      <div class="results-header">
+    <section class="ledger-panel">
+      <div class="ledger-header">
         <div>
-          <h2>Live Votes</h2>
+          <h2>Who voted for what</h2>
           <p class="total-label" id="totalVotesLabel">0 total votes so far</p>
         </div>
         <div class="leader-pill" id="leaderPill" hidden>
-          Leading: <strong id="leaderName"></strong>
+          Current leader: <strong id="leaderName"></strong>
         </div>
       </div>
 
       <div class="votes-list-wrap">
         <ul class="votes-list" id="votesList">
-          <li class="empty-state">No votes yet. Be the first to vote!</li>
+          <li class="empty-state">No votes yet. Be the first in the family to pick one.</li>
         </ul>
       </div>
 
       <div class="actions-bar">
-        <button class="btn-secondary" id="refreshVotesBtn" type="button">Refresh</button>
-        <button class="btn-secondary" id="copyResultsBtn" type="button">Copy Summary</button>
-        <button class="btn-danger" id="resetVotesBtn" type="button">Reset Votes</button>
+        <button class="btn-link" id="refreshVotesBtn" type="button">Refresh</button>
+        <button class="btn-link" id="copyResultsBtn" type="button">Copy summary</button>
+        <button class="btn-link btn-link-danger" id="resetVotesBtn" type="button">Reset votes</button>
       </div>
     </section>
 

@@ -23,6 +23,7 @@ const voterNameInput = document.getElementById('voterName');
 const nameError = document.getElementById('nameError');
 const toastEl = document.getElementById('toast');
 const totalVotesLabel = document.getElementById('totalVotesLabel');
+const totalVotesCount = document.getElementById('totalVotesCount');
 const leaderPill = document.getElementById('leaderPill');
 const leaderNameEl = document.getElementById('leaderName');
 const votesList = document.getElementById('votesList');
@@ -154,12 +155,16 @@ function render() {
     card.querySelector(`[data-pct="${id}"]`).textContent = `${pct}%`;
     card.querySelector(`[data-bar="${id}"]`).style.width = `${pct}%`;
 
-    card.classList.toggle(
-      'leading',
-      maxVotes > 0 && leaders.length === 1 && leaders[0] === id
-    );
+    const isLeading =
+      maxVotes > 0 && leaders.length === 1 && leaders[0] === id;
+    card.classList.toggle('leading', isLeading);
+    const flag = card.querySelector('.leading-flag');
+    if (flag) flag.hidden = !isLeading;
   });
 
+  if (totalVotesCount) {
+    totalVotesCount.textContent = String(total);
+  }
   totalVotesLabel.textContent =
     total === 1 ? '1 total vote so far' : `${total} total votes so far`;
 
